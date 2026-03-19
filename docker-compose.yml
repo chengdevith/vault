@@ -1,0 +1,19 @@
+services:
+  vault:
+    image: hashicorp/vault:latest
+    container_name: vault
+    # No ports: block — removes external exposure
+    network_mode: host          # lets Nginx reach 127.0.0.1:8200
+    cap_add:
+      - IPC_LOCK
+    environment:
+      - VAULT_API_ADDR=https://gitlab.devith.it.com/vault
+      - VAULT_UI=true
+    volumes:
+      - ./config:/vault/config
+      - vault_data:/vault/data
+    entrypoint: vault
+    command: server -config=/vault/config/vault.hcl
+
+volumes:
+  vault_data:
